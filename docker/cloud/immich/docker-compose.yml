@@ -22,8 +22,14 @@ services:
       service: quicksync
     restart: always
     # --- Environment ----------------------------------------------------------
-    env_file:
-      - .env
+    environment:
+      - UPLOAD_LOCATION=${MODEL_CACHE}
+      - MODEL_CACHE=${MODEL_CACHE}
+      - DB_DATA_LOCATION=${DB_LOCATION}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_DATABASE_NAME=${DATABASE_NAME}
+
     # --- Labels & Routing -----------------------------------------------------
     labels:
       - "traefik.enable=true"
@@ -62,8 +68,13 @@ services:
       service: openvino
     restart: always
     # --- Environment ----------------------------------------------------------
-    env_file:
-      - .env
+    environment:
+      - UPLOAD_LOCATION=${MODEL_CACHE}
+      - MODEL_CACHE=${MODEL_CACHE}
+      - DB_DATA_LOCATION=${DB_LOCATION}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_DATABASE_NAME=${DATABASE_NAME}
     # --- Healthcheck ----------------------------------------------------------
     healthcheck:
       disable: false

@@ -23,12 +23,13 @@ services:
     # --- Labels & Routing -----------------------------------------------------
     labels:
       - "traefik.enable=true"
-      - "traefik.http.services.loki.loadbalancer.server.port=3100"
+      - "traefik.docker.network=proxy_web"
       - "traefik.http.routers.loki.rule=Host(`loki.${DOMAIN}`)"
       - "traefik.http.routers.loki.tls=true"
       - "traefik.http.routers.loki.entrypoints=websecure"
       - "traefik.http.routers.loki.tls.certresolver=letsencrypt"
       - "traefik.http.routers.loki.service=loki"
+      - "traefik.http.services.loki.loadbalancer.server.port=3100"
 
     # --- Network --------------------------------------------------------------
     networks:
@@ -60,6 +61,7 @@ services:
     # --- Labels & Routing -----------------------------------------------------
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=proxy_web"
       - "traefik.http.services.prometheus.loadbalancer.server.port=9090"
       - "traefik.http.routers.prometheus.rule=Host(`prometheus.${DOMAIN}`)"
       - "traefik.http.routers.prometheus.tls=true"
@@ -141,6 +143,7 @@ services:
     # --- Labels & Routing -----------------------------------------------------
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=proxy_web"
       - "traefik.http.services.alloy.loadbalancer.server.port=12345"
       - "traefik.http.services.alloy.loadbalancer.server.scheme=http"
       - "traefik.http.routers.alloy.rule=Host(`alloy.${DOMAIN}`)"
