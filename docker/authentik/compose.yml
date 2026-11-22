@@ -44,7 +44,7 @@ services:
   # |                             AUTHENTIK SERVER                             |
   # +--------------------------------------------------------------------------+
   server:
-    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.3}
+    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.6}
     container_name: authentik-server
     restart: unless-stopped
     command: server
@@ -57,6 +57,22 @@ services:
       - AUTHENTIK_POSTGRESQL__USER=${PG_USER}
       - AUTHENTIK_SECRET_KEY=${AUTHENTIK_SECRET_KEY}
       - AUTHENTIK_ERROR_REPORTING__ENABLED=true
+            # SMTP server hostname
+      - AUTHENTIK_EMAIL__HOST=${AUTHENTIK_EMAIL__HOST}
+      # Port (587 is standard for STARTTLS, 465 for SSL)
+      - AUTHENTIK_EMAIL__PORT=${AUTHENTIK_EMAIL__PORT}
+      # The email address or username
+      - AUTHENTIK_EMAIL__USERNAME=${AUTHENTIK_EMAIL__USERNAME}
+      # Your App Password or SMTP API key
+      - AUTHENTIK_EMAIL__PASSWORD=${AUTHENTIK_EMAIL__PASSWORD}
+      # STARTTLS / explicit TLS. Use this for port 587
+      - AUTHENTIK_EMAIL__USE_TLS=${AUTHENTIK_EMAIL__USE_TLS}
+      # Implicit TLS/SSL. Use this for port 465
+      - AUTHENTIK_EMAIL__USE_SSL=${AUTHENTIK_EMAIL__USE_SSL}
+      # The address your users will see as the sender
+      - AUTHENTIK_EMAIL__FROM=${AUTHENTIK_EMAIL__FROM}
+      # Optional: Connection timeout in seconds
+      - AUTHENTIK_EMAIL__TIMEOUT=${AUTHENTIK_EMAIL__TIMEOUT}
     # --- Labels & Routing -----------------------------------------------------
     labels:
       - "traefik.enable=true"
@@ -75,7 +91,6 @@ services:
     volumes:
       # State (Discovered and backed up by Arcane)
       - "authentik_data:/data"
-      - "authentik_custom_templates:/templates"
     # --- Dependencies ---------------------------------------------------------
     depends_on:
       postgresql:
@@ -85,7 +100,7 @@ services:
   # |                             AUTHENTIK WORKER                             |
   # +--------------------------------------------------------------------------+
   worker:
-    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.3}
+    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.6}
     container_name: authentik-worker
     restart: unless-stopped
     command: worker
@@ -116,13 +131,13 @@ services:
     # --- Network --------------------------------------------------------------
     networks:
       - authentik
+      - proxy_web
     # --- Volumes & Configs ----------------------------------------------------
     volumes:
       # State (Discovered and backed up by Arcane)
       - "authentik_data:/data"
       # Configuration & Shared Certificates (Managed strictly by Git / Host OS)
       - "authentik_certs:/certs:ro"
-      - "authentik_custom_templates:/templates:ro"
     # --- Dependencies ---------------------------------------------------------
     depends_on:
       postgresql:
@@ -132,7 +147,7 @@ services:
   # |                               LDAP OUTPOST                               |
   # +--------------------------------------------------------------------------+
   ldap-outpost:
-    image: ghcr.io/goauthentik/ldap:${AUTHENTIK_TAG:-2026.8.3}
+    image: ghcr.io/goauthentik/ldap:${AUTHENTIK_TAG:-2026.8.6}
     container_name: authentik-ldap-outpost
     restart: unless-stopped
     # --- Environment ----------------------------------------------------------
@@ -194,6 +209,14 @@ volumes:
     driver_opts:
       type: none
       device: ${AUTHENTIK_CUSTOM_TEMPLATES}
+      o: bind
+
+  # --- Authentik Custom Branding ----------------------------------------------
+  authentik_custom_branding:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${AUTHENTIK_CUSTOM_BRANDING}
       o: bind
 
   # --- Shared Certificates ----------------------------------------------------

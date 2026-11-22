@@ -1,0 +1,42 @@
+services:
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.14.9
+    # Replaces upstream ports to strip 55000 (API) while keeping agent and syslog ports
+    ports: !override
+      - "1514:1514"
+      - "1515:1515"
+      - "514:514/udp"
+    networks:
+      - wazuh
+  wazuh.indexer:
+    # Strips the upstream 9200:9200 host binding
+    image: wazuh/wazuh-indexer:4.14.9
+    ports: !reset []
+    networks:
+      - wazuh
+
+  wazuh.dashboard:
+    # Strips the upstream 443:5601 host binding so it doesn't collide with Traefik
+    ports: !reset []
+    image: wazuh/wazuh-dashboard:4.14.9
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy_web
+      - traefik.http.services.wazuh.loadBalancer.server.port=5601
+      - traefik.http.routers.wazuh.service=wazuh
+      - traefik.http.routers.wazuh.rule=Host(`wazuh.${DOMAIN}`)
+      - traefik.http.routers.wazuh.entrypoints=websecure
+      - traefik.http.routers.wazuh.tls=true
+      - traefik.http.routers.wazuh.tls.certresolver=letsencrypt
+      - traefik.http.routers.wazuh.middlewares=trusted-only@file
+      - "traefik.http.services.wazuh.loadbalancer.server.scheme=https"
+      # Link this service to the transport layer skipping TLS verification
+      - "traefik.http.services.wazuh.loadbalancer.serversTransport=wazuhTransport@file"
+    networks:
+      - wazuh
+      - proxy_web
+
+networks:
+  wazuh:
+  proxy_web:
+    external: true
