@@ -64,7 +64,7 @@ entryPoints:
 certificatesResolvers:
   letsencrypt:
     acme:
-      email: "${EMAIL}"
+      email: "marcos@tobon.dev"
       storage: "/letsencrypt/acme.json"
       dnsChallenge:
         provider: cloudflare

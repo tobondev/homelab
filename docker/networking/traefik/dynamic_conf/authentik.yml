@@ -5,19 +5,20 @@ http:
                 address: http://authentik-server:9000/outpost.goauthentik.io/auth/traefik
                 trustForwardHeader: true
                 maxResponseBodySize: 4194304
+# Most of the headers are commented out because they can cause issues with certain applications (headers too large, 403). They're left here to facilitate future testing should an application require a specific detail in the headers that is currently not being sent.
                 authResponseHeaders:
                     - X-authentik-username
-                    - X-authentik-groups
-                    - X-authentik-entitlements
+#                    - X-authentik-groups
+#                    - X-authentik-entitlements
                     - X-authentik-email
                     - X-authentik-name
                     - X-authentik-uid
-                    - X-authentik-jwt
-                    - X-authentik-meta-jwks
+#                    - X-authentik-jwt
+#                    - X-authentik-meta-jwks
                     - X-authentik-meta-outpost
                     - X-authentik-meta-provider
-                    - X-authentik-meta-app
-                    - X-authentik-meta-version
+#                    - X-authentik-meta-app
+#                    - X-authentik-meta-version
                     # Add the 'authorization' header to authResponseHeaders if you need proxy providers which
                     # send a custom HTTP-Basic Authentication header based on values from authentik
-                    # - authorization
+#                     - authorization
