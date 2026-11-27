@@ -36,7 +36,7 @@ services:
       - proxy_web
     # --- Volumes & Configs ----------------------------------------------------
     volumes:
-      # State (This holds topology metadata; do not back up with Arcane)
+
       - "seaweed_master_data:/data"
 
   # +--------------------------------------------------------------------------+
