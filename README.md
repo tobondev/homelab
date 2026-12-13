@@ -4,7 +4,7 @@
 
 This repository documents the architecture, operations, and design decisions for the environment I operate in my lab. It reflects the kind of work I do: structured change management, documented incident response, automated disaster recovery, and deliberate security architecture across a segmented multi-VLAN environment.
 
-Everything here is real infrastructure. The ADRs were written before or during implementation. The incident reports reflect actual failures and recoveries. The operations logs include timing data from actual deployments.
+Everything here is real infrastructure. The ADRs were written before or during implementation. The incident reports reflect actual failures and recoveries, and any report reconstructed afterward from system logs says so in its header. The operations logs include timing data from actual deployments.
 
 The documentation here reflects two distinct phases of the project:
 
@@ -18,13 +18,26 @@ The documentation here reflects two distinct phases of the project:
 
 | Looking for | Start here |
 |---|---|
-| Current-state architecture overview | [`docs/architecture/CURRENT-STATE.md`](https://github.com/tobondev/homelab/blob/main/docs/architecture/CURRENT-STATE.md) |
-| Incident response | [`docs/incidents/`](https://github.com/tobondev/homelab/tree/main/docs/incidents) |
-| Architectural decision-making | [`docs/adrs/`](https://github.com/tobondev/homelab/tree/main/docs/adrs) |
-| Deployment & change management | [`docs/operations/`](https://github.com/tobondev/homelab/tree/main/docs/operations) |
-| Runbooks & operational procedures | [`docs/runbooks/`](https://github.com/tobondev/homelab/tree/main/docs/runbooks) |
-| Infrastructure automation | [`scripts/`](https://github.com/tobondev/homelab/tree/main/scripts) |
-| Hybrid Identity Infrastructure Project | [`docs/architecture/ROADMAP-HYBRID-IDENTITY-INFRASTRUCTURE.md`](https://github.com/tobondev/homelab/blob/main/docs/architecture/ROADMAP-HYBRID-IDENTITY-INFRASTRUCTURE.md) |
+| Current-state architecture overview | [`docs/architecture/CURRENT-STATE.md`](docs/architecture/CURRENT-STATE.md) |
+| Identity and GitOps (start with ADRs 010–013) | [`docs/adrs/`](docs/adrs) |
+| Incident response | [`docs/incidents/`](docs/incidents) |
+| Architectural decision-making | [`docs/adrs/`](docs/adrs) |
+| Deployment & change management | [`docs/operations/`](docs/operations) |
+| Runbooks & operational procedures | [`docs/runbooks/`](docs/runbooks) |
+| Infrastructure automation | [`scripts/`](scripts) |
+| Hybrid Identity Infrastructure Project | [`docs/architecture/ROADMAP-HYBRID-IDENTITY-INFRASTRUCTURE.md`](docs/architecture/ROADMAP-HYBRID-IDENTITY-INFRASTRUCTURE.md) |
+
+---
+
+## Identity & GitOps
+
+The current focus of the lab, and the most recent work in the repository.
+
+- **Identity provider:** Authentik behind Traefik, with an LDAP outpost providing directory authentication for OPNsense, Jellyfin, and 26 other applications. See ADR-010 and the deployment log.
+- **Source control as control plane:** Gitea is the primary remote. A Gitea Actions workflow mirrors `main` to GitHub. See ADR-011.
+- **Pull-based deployment:** Arcane Git Sync pulls from Gitea and deploys 17 proyects to 3 Docker, replacing an earlier webhook-push design. Secrets are committed as SOPS + age ciphertext and decrypted by a pre-deploy hook. See ADR-012.
+- **Rejected alternative:** a hosted secrets manager was deployed, evaluated and rejected, and the ADR records the reasons. See ADR-013.
+- **Incident reports from this stack:** [Gitea outage after an unintended PostgreSQL major-version upgrade](docs/incidents/) and [intermittent USB backup enclosure disconnects](docs/incidents/).
 
 ---
 
@@ -56,10 +69,10 @@ graph TD
     subgraph LAN_Vlan [LAN VLAN]
         direction TD
         subgraph Srv[Main Server]
-        Services[SIEM, Home Assistant, Traefik, Grafana, nginx]
+        Services[SIEM, Home Assistant, Traefik, Grafana, nginx, Authentik, Gitea, Arcane]
         end
         subgraph MiniSrv[Lightweight Server]
-        LightServices[SAMBA, BTRBK, IPMI Backend, Ghost]
+        LightServices[SAMBA, BTRBK, IPMI Backend, Ghost, Arcane, SeaweedFS]
         end
         subgraph LanClients[Clients]
         WS{{Workstation}}
@@ -139,7 +152,7 @@ environment is torn down and rebuilt for the next.
 | 2 | Production integration — Server Core DC, declarative JSON provisioning, Grafana telemetry | Complete |
 | 3 | EntraID Cloud Bridge — SSO and Cloud Sync | Complete |
 | 4 | Cross-OS domain integration — RHEL and Debian endpoints joined via Ansible, AD schema sudo governance, dual DC, Kerberos TGT validation pipeline | Complete |
-| 5 | Offensive security & defensive analysis — Bloodhound, Kerberoasting, password spraying; Wazuh as detection layer for real attack telemetry | Active |
+| 5 | Offensive security & defensive analysis — Bloodhound, Kerberoasting, password spraying; Wazuh as detection layer for real attack telemetry | In progress |
 
 **Key artifacts:**
 - [Stage 4 Operations Log](docs/operations/2026-07-12-hybrid-os-lab-stage-4.md)
@@ -148,21 +161,9 @@ environment is torn down and rebuilt for the next.
 
 ---
 
-## Documentation Infrastructure: Journal Helper
-
-I ran into documentation friction early in the lifecycle of this repository. The context switch between executing complex terminal operations and retroactively writing down what happened meant I was either moving too slow or my notes were incomplete. The gap between "knowing what I did" and "proving what I did" was too wide.
-
-To solve this, I built `Journal Helper`: a custom Bash-based documentation pipeline that wraps terminal sessions in `script(1)`, injects a `note()` function for real-time phase annotation, and runs a sequenced `perl`/`col` parsing pipeline on exit to strip ANSI noise and inject a phase-separated transcript directly into templated Markdown. The template engine auto-discovers entry types, generates sequential IDs for ADRs and runbooks, expands template variables, and self-maintains an [ADR index](docs/adr-index.md).
-
-The output of this pipeline is the documentation you are reading. Every operations log and incident report in this repository was produced this way: exact terminal output, not reconstruction from memory.
-
-Source: [`scripts/utils/journal-helper/`](scripts/utils/journal-helper)
-
----
-
 ## Currently Active
 
-- **Stage 5: Offensive Security & Defensive Analysis** — Executing deliberate attack paths (Kerberoasting, Bloodhound, password spraying) against intentionally vulnerable AD service accounts. Wazuh provides the detection layer: the deliverable is not the attack — it is the documented correlation between each technique and its defensive telemetry signature.
+- **Stage 5: Offensive Security & Defensive Analysis** (in progress) — Executing deliberate attack paths (Kerberoasting, Bloodhound, password spraying) against intentionally vulnerable AD service accounts. Wazuh provides the detection layer: the deliverable is not the attack — it is the documented correlation between each technique and its defensive telemetry signature.
 
 ---
 
