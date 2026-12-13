@@ -180,4 +180,4 @@ Moving from a stateless file encryption system (SOPS) to a stateful database-dri
 ---
 
 ## Index Registration
-> **Index Entry:** | 013 | 2026-11-12 | [Infisical As Secrets Management Solution](adrs/adr-2026-11-12-013-infisical-as-secrets-management-solution.md) | Proposed |
+> **Index Entry:** | 013 | 2026-11-12 | [Infisical As Secrets Management Solution](adrs/adr-2026-11-12-013-infisical-as-secrets-management-solution.md) | REJECTED |

@@ -6,7 +6,7 @@
 
 **Date:** 2026-06-06
 
-**Status:** Accepted
+**Status:** Implemented
 
 **Decider(s):** Marcos Tobon
 
@@ -405,4 +405,4 @@ Estimated RTO: < 10 minutes.
 
 ---
 ## Index Registration
-> **Index Entry:** | 007 | 2026-06-06 | [Wazuh XDR as Security Monitoring Platform](adrs/adr-2026-06-06-007-wazuh-xdr-as-security-monitoring-platform.md) | Accepted |
+> **Index Entry:** | 007 | 2026-06-06 | [Wazuh XDR as Security Monitoring Platform](adrs/adr-2026-06-06-007-wazuh-xdr-as-security-monitoring-platform.md) | Implemented |

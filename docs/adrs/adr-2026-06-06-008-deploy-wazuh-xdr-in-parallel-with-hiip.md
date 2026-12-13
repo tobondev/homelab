@@ -4,7 +4,7 @@
 
 **Title:** Deploy Wazuh XDR in Parallel with HIIP
 Date: 2026-06-05
-Status: Accepted
+Status: Implemented
 Decider(s): Marcos Tobon
 Owner: @tobondev
 Confidence: High
@@ -167,4 +167,4 @@ The delay is offset by two concrete benefits: Wazuh receives real-world validati
 
 ---
 ## Index Registration
-> **Index Entry:** | 008 | 2026-06-05 | [Deploy Wazuh XDR in Parallel with HIIP](adrs/adr-2026-06-06-008-deploy-wazuh-xdr-in-parallel-with-hiip.md) | Accepted |
+> **Index Entry:** | 008 | 2026-06-05 | [Deploy Wazuh XDR in Parallel with HIIP](adrs/adr-2026-06-06-008-deploy-wazuh-xdr-in-parallel-with-hiip.md) | Implemented |

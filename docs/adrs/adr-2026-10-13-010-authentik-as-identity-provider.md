@@ -3,7 +3,7 @@
 **File:** adr-2026-10-13-010-authentik-as-identity-provider.md
 **Title:** Authentik as Identity Provider
 **Date:** 2026-10-13
-**Status:**  Accepted
+**Status:**  Implemented
 **Decider(s):** Marcos Tobon
 **Owner:** @tobondev
 **Confidence:** High

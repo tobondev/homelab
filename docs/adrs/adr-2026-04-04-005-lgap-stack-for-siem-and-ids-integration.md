@@ -5,7 +5,7 @@
 
 **Date:** 2026-04-04
 
-**Status:** In Progress
+**Status:** Implemented
 
 **Decider(s):** @tobondev
 
@@ -24,7 +24,7 @@
 **Background:** With Layer 3 routing and security centralized on the OPNsense appliance (Lenovo M920q), the network is now capable of generating rich IDS/IPS (Suricata) and endpoint/SIEM (Wazuh) telemetry. However, the existing infrastructure lacks a centralized, persistent, and secure mechanism to ingest, query, and alert on this data. A solution is required that provides robust SIEM capabilities without overwhelming the primary server's compute resources, while ensuring configurations and persistent state are strictly decoupled.
 
 ## 2. Considered Options
- 
+
 | Option ID | Short name | Description | Security | Cost | Complexity | Time to implement |
 |---------|------|---------|----------|------------|--------|------------|
 | A | ELK Stack (Elasticsearch, Logstash, Kibana) | Industry-standard but resource-intensive JVM-based logging stack. | High | Low | High | 3-4 weeks |
@@ -133,4 +133,4 @@
 
 ---
 ## Index Registration
-> **Index Entry:** | 005 | 2026-04-04 | [LGAP Stack for SIEM and IDS Integration](adrs/adr-2026-04-04-005-lgap-stack-for-siem-and-ids-integration.md) | In Progress |
+> **Index Entry:** | 005 | 2026-04-04 | [LGAP Stack for SIEM and IDS Integration](adrs/adr-2026-04-04-005-lgap-stack-for-siem-and-ids-integration.md) | Implemented |

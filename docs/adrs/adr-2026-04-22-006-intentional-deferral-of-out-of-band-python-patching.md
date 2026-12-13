@@ -28,10 +28,10 @@ A decision had to be made: apply the ADR 002 source-level patching procedure to 
 
 
 ## 2. Considered Options
- 
+
 ### Provide each option as a row in a compact table and include a short rationale.
 
- 
+
 | Option ID | Short name | Description | Security | Cost | Complexity | Time to implement |
 |---------|------|---------|----------|------------|--------|------------|
 | A | Manual Ports Compilation | Apply ADR 002 procedures to build Python from source | Unknown (Risk of control plane failure) | High | High | ~2 hours |
@@ -134,4 +134,4 @@ OPNsense Core Hotfix was released on 2026-04-24 as 26.1.6_2. This included an up
 
 ---
 ## Index Registration
-> **Index Entry:** | 006 | 2026-04-22 | [Intentional Deferral of Out-of-Band Python Patching](adrs/adr-2026-04-22-006-intentional-deferral-of-out-of-band-python-patching.md) | Accepted |
+> **Index Entry:** | 006 | 2026-04-22 | [Intentional Deferral of Out-of-Band Python Patching](adrs/adr-2026-04-22-006-intentional-deferral-of-out-of-band-python-patching.md) | Implemented |
