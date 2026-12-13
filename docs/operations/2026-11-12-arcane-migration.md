@@ -47,7 +47,7 @@ OIDC was connected by creating the application and provider in Authentik, then c
 
 Additionally, notifications were configured by creating a Discord Server that Arcane can connect to to send updates. This is helpful for vulnerability scans, deployments and updates.
 
-![Arcane Notifications Configuration](../artifacts/arcane/2026-11-12_Arcane-OIDC-Configuration.png)
+![Arcane Notifications Configuration](../artifacts/arcane/2026-11-12_Arcane-Notifications-Configuration.png)
 
 ### Phase 4: Automation Setup
 

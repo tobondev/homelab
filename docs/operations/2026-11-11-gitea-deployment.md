@@ -6,7 +6,7 @@
 
 **Category:** Architecture
 
-**Status:** In Progress
+**Status:** Completed
 
 ---
 
@@ -162,10 +162,10 @@ Following this, the GitHub mirror was validated
 
 ### Phase 7: Homelab Repository Migration
 
-Following this success, Gitlab is now approved to mirror to the upstream repository.
+Following this success, Gitea is now approved to mirror to the upstream repository.
 
 ```bash
-git remove remove origin
+git remote remove origin
 git remote add origin ssh://git@gitea.${DOMAIN}:2222/tobondev/homelab.git
 # Push main - no upstream mirror config yet
 git push -u origin main
@@ -202,7 +202,7 @@ In order to do so the `GITEA__actions__ENABLED` variable needs to be set to `tru
 
 ![GitHub Selective Mirroring GitHub Push Validation](../artifacts/gitea/2026-11-11_Gitea_GitHub-Mirroring_Runner-Push-GitHub-Validation.png)
 
-With the basic push to main validated, the `deploy/gitea` branch was pushed to the Gitlab Remote. It was confirmed that this didn't trigger the runner, and the branch wasn't pushed to GitHub.
+With the basic push to main validated, the `deploy/gitea` branch was pushed to the Gitea remote. It was confirmed that this didn't trigger the runner, and the branch wasn't pushed to GitHub.
 
 
 ![GitHub Selective Mirroring Feature Branch](../artifacts/gitea/2026-11-11_Gitea_GitHub-Mirroring_Runner-Push-gitlab-branch.png)
@@ -215,7 +215,7 @@ With the basic push to main validated, the `deploy/gitea` branch was pushed to t
 
 * **Result:** SSH Git operations are successfully proxied through Traefik's TCP routing with Client IP preservation (Proxy Protocol v2).
 
-* **Result:** GitHub is successfully decoupled from execution. It now functions strictly as a sanitized, read-only portfolio updated automatically via Gitea push mirroring.
+* **Result:** GitHub is successfully decoupled from execution. It now functions strictly as a sanitized, read-only portfolio updated automatically via Gitea Action.
 
 * **Result:** All historical issues and labels have been successfully centralized into the local Gitea instance.
 
@@ -223,5 +223,5 @@ With the basic push to main validated, the `deploy/gitea` branch was pushed to t
 
 * [x] **Completed:** Deploy Gitea, OIDC authentication, and Traefik TCP routing.
 * [x] **Completed:** Validate Gitea-to-GitHub selective push mirroring via Gitea Actions.
-* [ ] **Pending:** Merge `deploy/gitea` to `main` via Squash-Merge to trigger the first automated mirror sync of the new architecture.
-* [ ] **Pending:** Proceed to Phase 2 of the CI/CD pipeline migration: Secrets Centralization (Infisical).
+* [x] **Completed:** Merge `deploy/gitea` to `main` via Squash-Merge to trigger the first automated mirror sync of the new architecture.
+* [ ] ~~**Pending:** Proceed to Phase 2 of the CI/CD pipeline migration: Secrets Centralization (Infisical).~~ [REJECTED: See `ADR-013`]
