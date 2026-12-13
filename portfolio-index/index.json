@@ -5,9 +5,44 @@
     "priority": 100
   },
   {
+    "title": "Sysadmin Log: Authentik Deployment with Traefik and LDAP",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/operations/2026-10-01-authentik-deployment.md",
+    "priority": 99
+  },
+  {
+    "title": "Architecture Decision Record: Authentik as Identity Provider (ADR-010)",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/adrs/adr-2026-10-13-010-authentik-as-identity-provider.md",
+    "priority": 98
+  },
+  {
     "title": "Sysadmin Log: Hybrid Identity Infrastructure — Stage 4",
     "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/operations/2026-07-12-hybrid-os-lab-stage-4.md",
     "priority": 97
+  },
+  {
+    "title": "Sysadmin Log: GitOps Implementation with Arcane and SOPS",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/operations/2026-11-12-gitops-implementation-with-arcane-and-sops.md",
+    "priority": 96
+  },
+  {
+    "title": "Sysadmin Log: Gitea Deployment",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/operations/2026-11-11-gitea-deployment.md",
+    "priority": 95
+  },
+  {
+    "title": "Architecture Decision Record: Gitea as Primary Control Plane and Version Control System (ADR-011)",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/adrs/adr-2026-11-11-011-gitea-as-primary-control-plane-and-version-control-system.md",
+    "priority": 94
+  },
+  {
+    "title": "Incident Report: Gitea Outage After Unintended PostgreSQL Major Version Upgrade, Restored from Backup",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/incidents/2026-11-20-gitea-outage-after-postgresql-major-version-upgrade-and-restore-from-backup.md",
+    "priority": 93.7
+  },
+  {
+    "title": "Incident Report: Intermittent USB Backup Enclosure Disconnects and Failed Scheduled Backups",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/incidents/2026-11-18-usb-backup-enclosure-disconnects-and-failed-scheduled-backups.md",
+    "priority": 93.3
   },
   {
     "title": "Incident Report: LUKS Partition Accidental Deletion and Recovery",
@@ -15,9 +50,29 @@
     "priority": 93
   },
   {
+    "title": "Sysadmin Log: Arcane Migration",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/operations/2026-11-12-arcane-migration.md",
+    "priority": 92
+  },
+  {
+    "title": "Architecture Decision Record: Migration to Arcane for Container Orchestration and CI/CD Integration (ADR-012)",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/adrs/adr-2026-11-12-012-migration-to-arcane-for-container-orchestration-and-cicd-integration.md",
+    "priority": 91
+  },
+  {
     "title": "Incident Report: Manual Deployment of Upstream BSD Patches for CURL CVEs",
     "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/incidents/2026-04-02-manual-deployment-of-upstream-bsd-patches-for-curl-cves.md",
     "priority": 90
+  },
+  {
+    "title": "Sysadmin Log: Infisical Deployment for Secrets Management (Rejected)",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/operations/2026-11-12-infisical-deployment-for-secrets-managament.md",
+    "priority": 89
+  },
+  {
+    "title": "Architecture Decision Record: Infisical as Secrets Management Solution (ADR-013, Rejected)",
+    "url": "https://raw.githubusercontent.com/tobondev/homelab/main/docs/adrs/adr-2026-11-12-013-infisical-as-secrets-management-solution.md",
+    "priority": 88
   },
   {
     "title": "Sysadmin Log: Traefik Reverse Proxy with DNS-01 Wildcard Certificates",
