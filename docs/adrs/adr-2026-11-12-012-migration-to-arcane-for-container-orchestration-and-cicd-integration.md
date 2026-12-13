@@ -3,11 +3,11 @@
 **File:** adr-2026-11-12-012-migration-to-arcane-for-container-orchestration-and-cicd-integration.md
 **Title:** Migration to Arcane for Container Orchestration and CI/CD Integration
 **Date:** 2026-11-12
-**Status:** Accepted
+**Status:** Implemented
 **Decider(s):** Marcos Tobon
 **Owner:** @tobondev
 **Confidence:** High
-**Review-by:** 2026-12-12
+**Review-by:** 2027-06-12
 
 ---
 
@@ -66,6 +66,14 @@ Decommission DockHand and deploy Arcane as the centralized Docker orchestration 
 
 Arcane offers the exact intersection of features required for the new GitOps control plane. It provides the enterprise security features (OIDC via Authentik and RBAC) that DockHand paywalls, without abandoning the direct `docker-compose.yml` file-binding architecture that ensures our repositories remain the ultimate source of truth. Komodo was rejected due to its database-centric state management and resource overhead, making Arcane the most portable and efficient choice.
 
+### Amendment: Deployment Trigger [2026-11-12]
+
+**Change:** The planned push model (Gitea Actions triggering Arcane through webhooks) was replaced during implementation by a pull model: Arcane's Git Sync pulls each project from Gitea and deploys it, so nothing pushes into the Docker host. The decision to use Arcane is unchanged.
+
+**Reasoning:** The host reaches out to Git, so the pipeline needs no inbound SSH access or deploy credentials on the host. A merge is the deploy, and a rollback is a `git revert`. See [Decision 1 in the GitOps log](../operations/2026-11-12-gitops-implementation-with-arcane-and-sops.md).
+
+**Scope:** Gitea Actions is used only to mirror `main` to GitHub. Production rollout completed 2026-11-14.
+
 ## 4. Acceptance Criteria (measurable)
 
 * AC-1: Arcane is deployed and accessible via Traefik with a valid Let's Encrypt SSL certificate.
@@ -107,7 +115,7 @@ Direct YAML file binding requires strict file-system permissions and prevents Ar
 
 ### Identified Risks
 
-* **Risk:** CI/CD pipeline triggers simultaneous deployment conflicts if Gitea Actions and the Arcane UI attempt to modify the same YAML file. → **Mitigation:** Enforce a strict GitOps policy: Arcane is used strictly for state visibility, manual restarts, and logs. All configuration mutations must originate from a Gitea commit.
+* **Risk:** CI/CD pipeline triggers simultaneous deployment conflicts if Gitea Actions and the Arcane UI attempt to modify the same YAML file. → **Mitigation:** Enforce a strict GitOps policy: Arcane is used strictly for state visibility, manual restarts, and logs. All configuration mutations must originate from a Gitea commit. **Update (2026-11-12):** Arcane makes the Compose files of Git-synced projects read-only, so this conflict is now prevented by the tool and not by policy alone.
 
 ## 8. Security Impact (CIA)
 
@@ -142,13 +150,9 @@ Direct YAML file binding requires strict file-system permissions and prevents Ar
 
 ### Follow-ups
 
-* Integrate Arcane webhook triggers into the Gitea Actions runner pipeline (Phase 3 of CI/CD rollout):
-* Owner: Marcos Tobon
-* Date planned: 2026-11-25
+* ~~Integrate Arcane webhook triggers into the Gitea Actions runner pipeline (Phase 3 of CI/CD rollout)~~ **Superseded 2026-11-12** by pull-based Git Sync (see the amendment in section 3).
 
-
-* Final review date:
-* Scheduled for 2026-12-12
+* Review: **Completed 2026-12-12.** Decision stands; deployment trigger amended (see section 3). Next review: 2027-06-12.
 
 
 
@@ -165,7 +169,4 @@ Direct YAML file binding requires strict file-system permissions and prevents Ar
 
 ---
 ## Index Registration
-> **Index Entry:** | 012 | 2026-11-12 | [Migration to Arcane for Container Orchestration and CI/CD Integration](adrs/adr-2026-11-12-012-migration-to-arcane-for-container-orchestration-and-cicd-integration.md) | Proposed |
-
-
-
+> **Index Entry:** | 012 | 2026-11-12 | [Migration to Arcane for Container Orchestration and CI/CD Integration](adrs/adr-2026-11-12-012-migration-to-arcane-for-container-orchestration-and-cicd-integration.md) | Implemented |

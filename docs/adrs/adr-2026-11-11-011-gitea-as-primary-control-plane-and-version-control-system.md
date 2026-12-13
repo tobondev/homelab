@@ -3,7 +3,7 @@
 **File:** adr-2026-11-11-011-gitea-as-primary-control-plane-and-version-control-system.md
 **Title:** Gitea as Primary Control Plane and Version Control System
 **Date:** 2026-11-11
-**Status:** Proposed
+**Status:** Implemented
 **Decider(s):** Marcos Tobon
 **Owner:** @tobondev
 **Confidence:** High
@@ -85,7 +85,7 @@ Gitea perfectly bridges the gap between resource efficiency and operational capa
 |---------|------|---------|
 | Gitea Docker Compose | `docker/gitea/docker-compose.yml` | Stack Definition for Gitea and Database | 
 | Traefik TCP Router Config | `docker/networking/traefik/config/traefik.yml`  | Traefik configuration enabling SSH passthrough for Git operations | 
-| OIDC Login Screenshot | `docs/artifacts/gitea/[PLACEHOLDER]`  | Screenshot depicting successful OIDC login | 
+| OIDC Login Screenshot | `docs/artifacts/gitea/2026-11-11_Gitea-OIDC-Admin-Mapping.png`  | Screenshot depicting successful OIDC login | 
 
 ## 6. Rollback Plan
 
@@ -131,22 +131,20 @@ Relies directly on homelab uptime and Traefik routing. Mitigated by the decentra
 
 ### Outcome Verification
 
-**Date implemented:** [yyyy-mm-dd]
-**Status:** [ Pass | Fail | Superseded | Deprecated | Partially Implemented ]
+**Date implemented:** 2026-11-11
+**Status:** Pass
 
-- **AC-1:** [Brief Outcome Description] [(yyyy-mm-dd)]
-- **AC-2:** [Brief Outcome Description] [(yyyy-mm-dd)]
-- **AC-3:** [Brief Outcome Description] [(yyyy-mm-dd)]
-- **AC-4:** [Brief Outcome Description] [(yyyy-mm-dd)]
+- **AC-1:** Gitea deployed and routing correctly behind Traefik with SSL. (2026-11-11)
+- **AC-2:** Authentik OIDC login working, administrator group mapping validated, local sign-in disabled. (2026-11-11)
+- **AC-3:** SSH Git operations succeed through the Traefik TCP router with Proxy Protocol v2, after adding a `serversTransport` definition. (2026-11-11)
+- **AC-4:** Pass, with a deviation: Gitea's community edition only supports push mirroring per repository, which would have pushed development branches to GitHub. The native push mirror was replaced by a Gitea Action that pushes `main` only. Verified that a push to `main` reaches GitHub and a feature branch does not. (2026-11-11)
 
 ### Follow-ups
-- Roll out recovery plan test:
-	- Owner: Marcos Tobon
-	- Date planned: [2026-11-22]
 
-- Final review date:
-	- Scheduled for [2026-12-01]
 
+- Recovery plan test: **Superseded by a real recovery.** A Postgres image upgrade broke the Gitea database, and a repair attempt then corrupted the only working copy (operator error, not a Gitea fault). Service was restored from Arcane volume backups with no further impact, which verified both backup coverage and the restore path. *(Incident date: [2026-11-20]. Incident report: [Gitea Outage Report](../incidents/2026-11-20-gitea-outage-after-postgresql-major-version-upgrade-and-restore-from-backup.md).)*
+
+- Review: **Completed 2026-12-12.** All four acceptance criteria re-verified and still met. One incident since deployment (above); the decision to use Gitea is unaffected. Next review: [2027-06-12]. 
 ---
 ## Minimal ADR checklist
 - [x] One-line decision statement present
@@ -154,8 +152,8 @@ Relies directly on homelab uptime and Traefik routing. Mitigated by the decentra
 - [x] Test artifacts linked and reproducible
 - [x] Rollback plan documented and timed
 - [x] Confidence and review date set
-- [ ] Rolled out and tested recovery plan
+- [ ] ~~Rolled out and tested recovery plan~~
 
 ---
 ## Index Registration
-> **Index Entry:** | 011 | 2026-11-11 | [Gitea as Primary Control Plane and Version Control System](adrs/adr-2026-11-11-011-gitea-as-primary-control-plane-and-version-control-system.md) | Proposed |
+> **Index Entry:** | 011 | 2026-11-11 | [Gitea as Primary Control Plane and Version Control System](adrs/adr-2026-11-11-011-gitea-as-primary-control-plane-and-version-control-system.md) | Implemented |
