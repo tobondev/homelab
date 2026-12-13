@@ -87,7 +87,7 @@ services:
   # |                           POSTGRESQL DATABASE                            |
   # +--------------------------------------------------------------------------+
   db:
-    image: docker.io/library/postgres:latest
+    image: docker.io/library/postgres:18
     container_name: gitea-db
     restart: always
     # --- Environment ----------------------------------------------------------
