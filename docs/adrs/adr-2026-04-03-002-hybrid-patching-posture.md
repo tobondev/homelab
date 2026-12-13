@@ -24,7 +24,7 @@ One-line summary: Establish a secure methodology for applying out-of-band securi
 Background: OPNsense prioritizes firewall stability, which introduces a necessary testing lag between the time a third-party package (e.g., `curl`, `openssl`) is patched upstream and when it is published to the production repository. Recently, critical CVEs (e.g., CVE-2026-3805, CVE-2025-14819 - see docs/incidents/2026-04-02-manual-deployment-of-upstream-bsd-patches-for-curl-cves.md) left the firewall exposed during this window. Standard FreeBSD pre-compiled binaries cannot be used as replacements due to strict dependency mismatches (e.g., FreeBSD packages including `libssh2`, which OPNsense explicitly strips). A standardized approach is required to secure the edge appliance without compromising dependency integrity or creating untracked technical debt.
 
 ## 2. Considered Options
- 
+
 | Option ID | Short name | Security | Cost | Complexity | Time to implement |
 |---------|------|---------|----------|------------|--------|
 | A | Status Quo | Rely strictly on official OPNsense repository updates | Low (Exposed during lag) | Low | Low | N/A (Wait for vendor) |

@@ -13,7 +13,7 @@ The backbone of the infrastructure consists of two servers, both running Linux, 
 * **Full Disk Encryption (FDE):** LUKS encryption is deployed across all bare-metal hosts, with LVM layered on top to allow a single-passphrase unlock of the full filesystem upon boot. Keys are unique per system and rotated on a six-month schedule.
 
 * **LUKS Header Backups:** To mitigate the critical risk of header corruption leading to total data loss, all LUKS headers are actively backed up.
- 
+
 * **Bootloader & `/boot` Partition:** systemd-boot is standardized across all systems for its setup simplicity. It is paired with an unencrypted vFAT `/boot` partition—a calculated trade-off favoring faster boot times, originating from a period when GRUB lacked native Argon2ID decryption support.
 
 * **Filesystem (BTRFS):** BTRFS is mandated across all filesystems to leverage native snapshotting, copy-on-write semantics, and bit-rot protection. BTRFS was explicitly chosen over ZFS due to its superior compatibility when nested inside LVM and LUKS.

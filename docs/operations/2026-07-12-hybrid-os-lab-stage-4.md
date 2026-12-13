@@ -171,10 +171,10 @@ foreach ($subOU in $structure["Infrastructure"]) {
 $secondLevelParents = @('Linux', 'Windows')
 foreach ($parent in $secondLevelParents) {
     $parentPath = "OU=$parent,$infrastructureOU"
-    
+
     foreach ($child in $structure[$parent]) {
         $childPath = "OU=$child,$parentPath"
-        
+
         if (-not (Get-ADOrganizationalUnit -Identity $childPath -ErrorAction SilentlyContinue)) {
             New-ADOrganizationalUnit -Name $child -Path $parentPath -ProtectedFromAccidentalDeletion $true
             Write-Host "Created Second-Level OU: $child (under $parent)" -ForegroundColor Green

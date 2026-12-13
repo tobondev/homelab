@@ -177,7 +177,7 @@ While the technical implementation was successful, evaluating the end-to-end Git
 ## 5. Next Steps
 
 * [x] **Completed:** Update `adr-2026-11-12-013-infisical-as-secrets-management-solution.md` status to **Rejected**, citing architectural complexity and stateful dependencies. [2026-11-12]
- 
+
 * [x] **Completed:** Update `ADR-004` to formally select SOPS with an Arcane pre-deploy decryption hook as the standard secrets management solution. [2026-11-12]
 
 * [x] **Completed:** Spin down and purge the Infisical test stack and database. [2026-11-12]

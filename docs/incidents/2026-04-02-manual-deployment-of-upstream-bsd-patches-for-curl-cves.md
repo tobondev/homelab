@@ -122,7 +122,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 	- Research revealed OPNsense customises the pkg utility, and it may not be fully compatible with the standard FreeBSD installation.
 
 	- To avoid added risks of drift, the pkg version was locked using `pkg lock -y pkg` and the upgrade was attempted again.
-	
+
 	- Upon attempting upgrade again, pkg flagged libssh2 as a dependency.
 ```
 		pkg: libssh2 is not installed, therefore upgrade is impossible
@@ -140,7 +140,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 	- This message suggested that the curl implementation in OPNsense was built in a fundamentally different way, independent of the libssh2 package, unlike the upstream BSD version; this made the individual package backporting by using upstream binaries impossible, due to dependency incompatibilities.
 
 	- Given the extreme consequences of breaking curl and the entire ssl library, the decision to build from source was made.
-	
+
 	- To give back control to the official OPNsense repository, the pkg package was unlocked using `pkg unlock -y pkg`
 
 	- For extra precaution, the temporary upstream repository was renamed to avoid other packages being pulled, and the original was verified as unchanged
@@ -151,7 +151,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 		``` pkg update ```
 
 	- The local copy of the OPNsense ports tree was updated using `opnsense-code ports`
-	
+
 	- This triggered the installation of two dependencies:
 ```
 		git: 2.53.0 [OPNsense]
@@ -159,7 +159,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 ```
 
 	- The contents of the `curl` port directory were examined using `ls` and `cat`; port version was revealed to be 8.17;
-	
+
 	- The Makefile was updated from  `PORTVERSION=	8.17.0` to `PORTVERSION=	8.19.0`; the checksum was then updated using `make makesum`
 
 	- The compiler successfuly fetched curl version 8.19.0 from the curl database
@@ -176,7 +176,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 	- A new snapshot was created via the OPNsense GUI, in order to safeguard against potential breakages.
 
 	- The old version of curl was uninstalled and the new version was installed using `make deinstall && make install clean`
-	
+
 	- Installation succeeded. The following message was displayed:
 ```
 		===>   Registering installation for curl-8.19.0
@@ -195,7 +195,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 		      For more information, and contact details about the security
 		      status of this software, see the following webpage: 
 			https://curl.se/
-	
+
 ```
 	- Executed `curl -V` to confirm version was successfully upgraded to 8.19.0
 ```
@@ -226,7 +226,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 
 	- Script was configured as cron job and scheduled to test automated trigger. System location is `/usr/local/opnsense/service/conf/actions.d/actions_custompatch.conf`. Configuration can be found at `artifacts/opnsense/actions_custompatch.conf`
 	- Configd was updated via `service configd restart` and custom action appeared in webui, and was scheduled to run daily at midnight.
-	
+
 	- Custom cron job was run manually using `configctl custompatch checkupstream` . Alerts were checked in logs. Success was verified.
 
 	- Deployment was approved for production OPNsense installation, and the aformentioned steps were repeated.
@@ -236,7 +236,7 @@ The root cause of this incident was an inherent supply-chain delay between upstr
 	- The production system was snapshotted before upgrading curl to ensure speedy recovery in case of errror.
 
 	- Installed the custom patch check utility and scheduled as cron job in production system.
-	
+
 * **Verification:** 
 	- Executed `curl -V` to confirm version was successfully upgraded to 8.19.0
 	- Ran security audit using pkg audit -F to confirm vulnerability warnings were gone. Security audit confirmed patch success.

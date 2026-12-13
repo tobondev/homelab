@@ -84,7 +84,7 @@ sops host_vars/canary_underplay_suse_server.sops.yml
 sudo virsh snapshot-create-as opensuse16.0 --name "Pre-Join" --description "Snapshot Taken of SUSE, after realmd installation, before domain join" --disk-only
 Domain snapshot Pre-Join created
  Pre-Join	 2026-08-10 23:10:41 -0400   disk-snapshot
- 
+
 ansible-playbook -i hosts.yml domain-bootstrap.yml --limit=canary_underplay_suse_server
 ```
 Ultimately, the SUSE domain join proved significantly harder than expected. Wazuh does not provide an Ansible Playbook that is suited for it. The Wazuh installation was resolved, but the domain join failed at the package installation validation, since SUSE doesn't have a native Ansible module, it's not compatible with the builtin.package module.

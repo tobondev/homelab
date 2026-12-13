@@ -165,7 +165,7 @@ foreach ($n in $USER_FIRST_LAST_LIST) {
     $last = $n.Split(" ")[1].ToLower()
     $username = "$($first.Substring(0,1))$($last)".ToLower()
     Write-Host "Creating user: $($username)" -BackgroundColor Black -ForegroundColor Cyan
-    
+
     New-AdUser -AccountPassword $password `
                -GivenName $first `
                -Surname $last `
@@ -187,7 +187,7 @@ Domain users were successfully created and visible under Active Directory Users 
 ## 4. Outcome & Future Considerations
 
 * **Result:** Stage 1 is complete. A fully isolated Active Directory sandbox was built from scratch, a GUI-driven Domain Controller promoted, a client joined after diagnosing a non-obvious service-ready delay, and a PowerShell user provisioning script validated. A QEMU snapshot baseline preserves the domain-joined client for future stages.
- 
+
 
 * **Diagnostic Knowledge:** The troubleshooting chain from DNS, KDC, Netlogon, firewall profile, suffix, DCDIAG, SRV records to nltest was fully exercised and documented. While unexpected, the domain join failure provides more hands-on experience with diagnostic tools and common Active Directory Domain issues, and is welcome as portfolio experience. 
 
